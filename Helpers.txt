@@ -1,0 +1,20 @@
+We gebruiken slechts drie helpers:
+input_number.dagenteller_besparing_per_dag
+    min: 0
+    max: 100
+    step: 0.01
+    unit_of_measurement: "€"
+    icon: mdi:cash-plus
+    mode: box
+
+input_number.dagenteller_eenmalige_kosten
+    min: 0
+    max: 10000
+    step: 0.01
+    unit_of_measurement: "€"
+    icon: mdi:cash-minus
+    mode: box
+
+input_datetime.dagenteller_startdatum
+    has_date: true
+    has_time: true

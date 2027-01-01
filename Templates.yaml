@@ -1,0 +1,31 @@
+  - sensor:
+      - name: Dagenteller aantal dagen
+        unique_id: dagenteller_aantal_dagen
+        icon: mdi:calendar-clock
+        unit_of_measurement: "dagen"
+        availability: >
+          {{ has_value('input_datetime.dagenteller_startdatum')
+             and as_timestamp(states('input_datetime.dagenteller_startdatum'), 0) > 0 }}
+        state: >
+          {% set start_ts = as_timestamp(states('input_datetime.dagenteller_startdatum')) %}
+          {{ [((as_timestamp(now()) - start_ts) / 86400) | int(0), 0] | max }}
+
+
+      - name: Dagenteller gerealiseerde besparing
+        unique_id: dagenteller_gerealiseerde_besparing
+        icon: mdi:piggy-bank
+        unit_of_measurement: "€"
+        device_class: monetary
+        availability: >
+          {{ has_value('sensor.dagenteller_aantal_dagen')
+             and has_value('input_number.dagenteller_besparing_per_dag')
+             and has_value('input_number.dagenteller_eenmalige_kosten') }}
+        state: >
+          {% set dagen = states('sensor.dagenteller_aantal_dagen') | int %}
+          {% set per_dag = states('input_number.dagenteller_besparing_per_dag') | float %}
+          {% set kosten = states('input_number.dagenteller_eenmalige_kosten') | float %}
+          {{ ((dagen * per_dag) - kosten) | round(2) }}
+
+
+
+
